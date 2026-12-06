@@ -1,0 +1,38 @@
+[
+ {
+  "id": "case1",
+  "channel": "whatsapp",
+  "from": "+91 98765 43210",
+  "type": "text",
+  "body": "Bhaiya Splendor ke brake shoe 10 set aur CR7 wale plug 20 bhej do. Payment Friday ko kar dunga - Sharma Auto"
+ },
+ {
+  "id": "case2",
+  "channel": "whatsapp",
+  "from": "+91 99887 76655",
+  "type": "voice",
+  "file": "case2_voice_hi.wav"
+ },
+ {
+  "id": "case3",
+  "channel": "whatsapp",
+  "from": "+91 99887 76655",
+  "type": "image",
+  "file": "case3_chit.jpg",
+  "caption": "ye list bhej rahe hain"
+ },
+ {
+  "id": "case4",
+  "channel": "email",
+  "from": "purchase@gilltwowheelers.example",
+  "type": "pdf",
+  "file": "case4_po.pdf"
+ },
+ {
+  "id": "case5",
+  "channel": "whatsapp",
+  "from": "+91 97800 11223",
+  "type": "text",
+  "body": "नमस्ते जी, 5 पेटी इंजन ऑयल 20W40 एक लीटर वाला और 2 एक्टिवा का क्लच प्लेट सेट भेज दीजिए। - कौर मोटर्स, पटियाला"
+ }
+]

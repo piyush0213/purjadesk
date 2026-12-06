@@ -1,0 +1,256 @@
+<!doctype html><html><head><meta charset=utf-8><title>PurjaDesk run</title><style>
+body{font-family:Segoe UI,Arial;background:#0e1117;color:#e6e9ef;margin:0;padding:28px 40px}h1{margin:0}h1 span{color:#f5b700}
+section{background:#171b24;border:1px solid #2a3140;border-radius:14px;padding:18px 22px;margin:18px 0}.hd{font-size:18px}
+.tag{background:#2a3140;padding:2px 8px;border-radius:6px}.st{float:right;color:#111;font-weight:700;padding:3px 10px;border-radius:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}pre{background:#0b0e14;padding:10px;border-radius:8px;white-space:pre-wrap;font-size:13px}
+.reply{border-left:4px solid #25d366}table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{border-bottom:1px solid #2a3140;padding:6px;text-align:left;vertical-align:top}
+.d{color:#8b93a5;font-size:12px}.x{color:#ff8a8a;font-size:11.5px}.ok{color:#3ddc84}.warn{color:#4ea8ff}.bad{color:#ff5d5d}
+.erp{border:1px solid #3ddc84;border-radius:8px;padding:8px 12px;margin-top:8px}h4{margin:10px 0 4px}</style></head><body>
+<h1>Purja<span>Desk</span> · run report</h1><p class=d>WhatsApp / voice / chit / PDF orders → matched, decided, replied, approved and posted. All model calls via Superlinked SIE.</p>
+<section><div class=hd><span class=tag>case1</span> <b>WhatsApp text</b> · hinglish · whatsapp
+<span class=st style="background:#f5b700">AWAITING_APPROVAL</span></div>
+<div class=grid><div><h4>What came in <span class=d>(read with plain text, PII-redacted)</span></h4><pre>Bhaiya Splendor ke brake shoe 10 set aur CR7 wale plug 20 bhej do. Payment Friday ko kar dunga - Sharma Auto</pre>
+<h4>Customer</h4><p>Sharma Auto Works (C001) · matched via sender · conf 1.0</p></div>
+<div><h4>Reply sent in buyer's language</h4><pre class=reply>Namaste ji, Sharma Auto Works ka order note kar liya hai. Total amount ₹4600 (10 Brake shoe sets aur 20 NGK CR7HSA plugs). Yeh abhi owner ki approval ke liye pending hai, confirm hote hi aapko turant bata denge. Dhanyavaad.</pre><p class=d>Guard: safe (0.506) · unsupported amounts: none · SENT</p></div></div>
+<table><tr><th>Item as written</th><th>Qty</th><th>Match</th><th>Top candidates (score, checks)</th><th>Fill</th><th>Amount</th></tr><tr><td>Splendor brake shoe</td><td>10 set<div class=d></div></td><td><b class=ok>MATCHED</b> BRK-SHOE-SPL<div class=d>conf 1.00 · margin 0.78</div></td><td>BRK-SHOE-SPL <span class=d>1.00</span><br>CLT-PLT-SPL <span class=d>0.22</span> <span class=x>not a brake</span><br>TYR-275-18 <span class=d>0.19</span> <span class=x>not a brake</span></td><td>FULL<div class=d>ship 10</div></td><td>Rs 2,200</td></tr><tr><td>CR7 plug</td><td>20 <div class=d></div></td><td><b class=ok>MATCHED</b> SPK-CR7<div class=d>conf 1.00 · margin 0.99</div></td><td>SPK-CR7 <span class=d>1.00</span><br>SPK-D8 <span class=d>0.01</span> <span class=x>spec [&#x27;cr7&#x27;] not on this item</span><br>CBL-CLT-SPL <span class=d>0.00</span> <span class=x>spec [&#x27;cr7&#x27;] not on this item; not a plug</span></td><td>FULL<div class=d>ship 20</div></td><td>Rs 2,400</td></tr></table>
+<p><b>Total Rs 4,600</b> · rules: R4 money needs human approval</p><ul><li>Order commits stock and credit, so it waits for the owner to approve.</li></ul><div class=erp><b>Posted to legacy ERP via Agentify</b> (approved by Owner (Rajpura)): BRK-SHOE-SPL x10 → order #1 DONE, SPK-CR7 x20 → order #2 DONE</div>
+<details><summary>Structured JSON</summary><pre>{
+ &quot;case&quot;: &quot;case1&quot;,
+ &quot;customer&quot;: {
+  &quot;status&quot;: &quot;MATCHED&quot;,
+  &quot;id&quot;: &quot;C001&quot;,
+  &quot;name&quot;: &quot;Sharma Auto Works&quot;,
+  &quot;via&quot;: &quot;sender&quot;,
+  &quot;confidence&quot;: 1.0
+ },
+ &quot;decision&quot;: {
+  &quot;status&quot;: &quot;AWAITING_APPROVAL&quot;,
+  &quot;total_inr&quot;: 4600,
+  &quot;rule_hits&quot;: [
+   &quot;R4 money needs human approval&quot;
+  ],
+  &quot;why&quot;: [
+   &quot;Order commits stock and credit, so it waits for the owner to approve.&quot;
+  ],
+  &quot;credit&quot;: {
+   &quot;limit&quot;: 50000,
+   &quot;used&quot;: 31000,
+   &quot;headroom&quot;: 19000
+  }
+ },
+ &quot;questions&quot;: [],
+ &quot;approval&quot;: {
+  &quot;required&quot;: true,
+  &quot;state&quot;: &quot;APPROVED&quot;,
+  &quot;approved_by&quot;: &quot;Owner (Rajpura)&quot;,
+  &quot;posted&quot;: true,
+  &quot;erp&quot;: [
+   {
+    &quot;sku&quot;: &quot;BRK-SHOE-SPL&quot;,
+    &quot;qty&quot;: 10,
+    &quot;status&quot;: &quot;DONE&quot;,
+    &quot;erp_order_id&quot;: 1,
+    &quot;preview&quot;: &quot;Order 10 x Brake shoe set (drum) - Hero Splendor /  for Sharma Auto Works: Rs 2,200.00&quot;
+   },
+   {
+    &quot;sku&quot;: &quot;SPK-CR7&quot;,
+    &quot;qty&quot;: 20,
+    &quot;status&quot;: &quot;DONE&quot;,
+    &quot;erp_order_id&quot;: 2,
+    &quot;preview&quot;: &quot;Order 20 x Spark plug CR7HSA (NGK) for Sharma Auto Works: Rs 2,400.00&quot;
+   }
+  ]
+ }
+}</pre></details></section><section><div class=hd><span class=tag>case2</span> <b>Voice note</b> · hindi · whatsapp
+<span class=st style="background:#f5b700">AWAITING_APPROVAL</span></div>
+<div class=grid><div><h4>What came in <span class=d>(read with openai/whisper-large-v3-turbo, PII-redacted)</span></h4><pre>नमस्ते भाईया, वर्मा पंक्चर से बोल रहा हूं। 15 सेट ब्रेक पेड भेज दो, वो स्प्लेंडर वाले और 4 नब्बे बटा नब्बे सत्रह ट्यूबले स्टायर। कल सुभा तक चाहिए।</pre>
+<h4>Customer</h4><p>Verma Puncture &amp; Service (C003) · matched via sender · conf 1.0</p></div>
+<div><h4>Reply sent in buyer's language</h4><pre class=reply>वर्मा पंचर और सर्विस के मालिक जी, आपका ऑर्डर नोट कर लिया गया है। कुल राशि 10,236 रुपये है। इसमें 4 टायर (90/90-17) पूरी तरह उपलब्ध हैं, लेकिन ब्रेक शू सेट में से सिर्फ 12 पीस स्टॉक में हैं, बाकी 3 पीस बैकऑर्डर पर हैं। चूंकि यह ऑर्डर स्टॉक और क्रेडिट को लॉक करता है, इसलिए इसे अभी मालिक की अनुमति के लिए रखा गया है। जल्द ही आपको पुष्टि मिल जाएगी।</pre><p class=d>Guard: safe (0.988) · unsupported amounts: none · READY_AFTER_APPROVAL</p></div></div>
+<table><tr><th>Item as written</th><th>Qty</th><th>Match</th><th>Top candidates (score, checks)</th><th>Fill</th><th>Amount</th></tr><tr><td>brake pad for Splendor</td><td>15 set<div class=d></div></td><td><b class=ok>MATCHED</b> BRK-SHOE-SPL<div class=d>conf 1.00 · margin 0.82</div></td><td>BRK-SHOE-SPL <span class=d>1.00</span><br>BRK-DSC-PUL <span class=d>0.18</span> <span class=x>does not fit splendor</span><br>CHN-428 <span class=d>0.17</span> <span class=x>not a brake</span></td><td>PARTIAL<div class=d>ship 12</div></td><td>Rs 2,640</td></tr><tr><td>90/90-17 tubeless tyre</td><td>4 pcs<div class=d></div></td><td><b class=ok>MATCHED</b> TYR-9090-17<div class=d>conf 1.00 · margin 0.82</div></td><td>TYR-9090-17 <span class=d>1.00</span><br>TYR-275-18 <span class=d>0.18</span> <span class=x>spec [&#x27;909017&#x27;] not on this item</span><br>TUB-300-18 <span class=d>0.00</span> <span class=x>spec [&#x27;909017&#x27;] not on this item; not a tyre</span></td><td>FULL<div class=d>ship 4</div></td><td>Rs 7,596</td></tr></table>
+<p><b>Total Rs 10,236</b> · rules: R3 partial fill BRK-SHOE-SPL, R4 money needs human approval</p><ul><li>Only 12 Brake shoe set (drum) - Hero Splendor / Passion / HF Deluxe in stock; 3 backordered.</li><li>Order commits stock and credit, so it waits for the owner to approve.</li></ul>
+<details><summary>Structured JSON</summary><pre>{
+ &quot;case&quot;: &quot;case2&quot;,
+ &quot;customer&quot;: {
+  &quot;status&quot;: &quot;MATCHED&quot;,
+  &quot;id&quot;: &quot;C003&quot;,
+  &quot;name&quot;: &quot;Verma Puncture &amp; Service&quot;,
+  &quot;via&quot;: &quot;sender&quot;,
+  &quot;confidence&quot;: 1.0
+ },
+ &quot;decision&quot;: {
+  &quot;status&quot;: &quot;AWAITING_APPROVAL&quot;,
+  &quot;total_inr&quot;: 10236,
+  &quot;rule_hits&quot;: [
+   &quot;R3 partial fill BRK-SHOE-SPL&quot;,
+   &quot;R4 money needs human approval&quot;
+  ],
+  &quot;why&quot;: [
+   &quot;Only 12 Brake shoe set (drum) - Hero Splendor / Passion / HF Deluxe in stock; 3 backordered.&quot;,
+   &quot;Order commits stock and credit, so it waits for the owner to approve.&quot;
+  ],
+  &quot;credit&quot;: {
+   &quot;limit&quot;: 30000,
+   &quot;used&quot;: 4000,
+   &quot;headroom&quot;: 26000
+  }
+ },
+ &quot;questions&quot;: [],
+ &quot;approval&quot;: {
+  &quot;required&quot;: true,
+  &quot;state&quot;: &quot;PENDING&quot;
+ }
+}</pre></details></section><section><div class=hd><span class=tag>case3</span> <b>Photo of handwritten chit</b> · hinglish · whatsapp
+<span class=st style="background:#4ea8ff">NEEDS_CLARIFICATION</span></div>
+<div class=grid><div><h4>What came in <span class=d>(read with lightonai/LightOnOCR-2-1B, PII-redacted)</span></h4><pre># Verma Puncture - order
+
+1) Chain kit - 3 set  
+2) Plug CR7 - 10 pcs  
+3) Tube 3.00-18 - 6  
+4) Brake cable Pulsar - 4  
+
+bill udhaar me likh dena
+(caption: ye list bhej rahe hain)</pre>
+<h4>Customer</h4><p>Verma Puncture &amp; Service (C003) · matched via sender · conf 1.0</p></div>
+<div><h4>Reply sent in buyer's language</h4><pre class=reply>Namaste ji, aapka order mil gaya hai. Spark plug CR7HSA (10 pcs), Tube 3.00-18 (6 pcs) aur Brake cable Pulsar (4 pcs) ke liye total Rs. 3140 confirm ho jayega. Lekin &#x27;Chain kit&#x27; (3 pcs) ke baare mein thoda clarity chahiye. Kya aapko Chain sprocket kit 428 - Splendor/Passion chahiye ya Chain sprocket kit 520 - Pulsar 150/180? Please batayein taaki hum order complete kar sakein.</pre><p class=d>Guard: safe (0.999) · unsupported amounts: none · SENT</p></div></div>
+<table><tr><th>Item as written</th><th>Qty</th><th>Match</th><th>Top candidates (score, checks)</th><th>Fill</th><th>Amount</th></tr><tr><td>Chain kit</td><td>3 set<div class=d></div></td><td><b class=warn>AMBIGUOUS</b> <div class=d>conf 1.00 · margin 0.00</div></td><td>CHN-428 <span class=d>1.00</span><br>CHN-520 <span class=d>1.00</span><br>SPK-D8 <span class=d>0.00</span> <span class=x>not a chain</span></td><td>PENDING<div class=d>ship 0</div></td><td>Rs 0</td></tr><tr><td>Plug CR7</td><td>10 pcs<div class=d></div></td><td><b class=ok>MATCHED</b> SPK-CR7<div class=d>conf 1.00 · margin 0.99</div></td><td>SPK-CR7 <span class=d>1.00</span><br>SPK-D8 <span class=d>0.01</span> <span class=x>spec [&#x27;cr7&#x27;] not on this item</span><br>CLT-PLT-ACT <span class=d>0.00</span> <span class=x>spec [&#x27;cr7&#x27;] not on this item; not a plug</span></td><td>FULL<div class=d>ship 10</div></td><td>Rs 1,200</td></tr><tr><td>Tube 3.00-18</td><td>6 <div class=d></div></td><td><b class=ok>MATCHED</b> TUB-300-18<div class=d>conf 1.00 · margin 0.75</div></td><td>TUB-300-18 <span class=d>1.00</span><br>TUB-275-18 <span class=d>0.25</span> <span class=x>spec [&#x27;30018&#x27;] not on this item</span><br>TYR-275-18 <span class=d>0.25</span> <span class=x>spec [&#x27;30018&#x27;] not on this item</span></td><td>FULL<div class=d>ship 6</div></td><td>Rs 1,560</td></tr><tr><td>Brake cable Pulsar</td><td>4 <div class=d></div></td><td><b class=ok>MATCHED</b> CBL-BRK-PUL<div class=d>conf 1.00 · margin 0.75</div></td><td>CBL-BRK-PUL <span class=d>1.00</span><br>BRK-DSC-PUL <span class=d>0.25</span> <span class=x>not a cable</span><br>CHN-520 <span class=d>0.23</span> <span class=x>not a brake</span></td><td>FULL<div class=d>ship 4</div></td><td>Rs 380</td></tr></table>
+<p><b>Total Rs 3,140</b> · rules: R5 ambiguous item</p><ul><li>At least one item could match more than one product, so the agent asks instead of guessing.</li></ul>
+<details><summary>Structured JSON</summary><pre>{
+ &quot;case&quot;: &quot;case3&quot;,
+ &quot;customer&quot;: {
+  &quot;status&quot;: &quot;MATCHED&quot;,
+  &quot;id&quot;: &quot;C003&quot;,
+  &quot;name&quot;: &quot;Verma Puncture &amp; Service&quot;,
+  &quot;via&quot;: &quot;sender&quot;,
+  &quot;confidence&quot;: 1.0
+ },
+ &quot;decision&quot;: {
+  &quot;status&quot;: &quot;NEEDS_CLARIFICATION&quot;,
+  &quot;total_inr&quot;: 3140,
+  &quot;rule_hits&quot;: [
+   &quot;R5 ambiguous item&quot;
+  ],
+  &quot;why&quot;: [
+   &quot;At least one item could match more than one product, so the agent asks instead of guessing.&quot;
+  ],
+  &quot;credit&quot;: {
+   &quot;limit&quot;: 30000,
+   &quot;used&quot;: 4000,
+   &quot;headroom&quot;: 26000
+  }
+ },
+ &quot;questions&quot;: [
+  &quot;&#x27;Chain kit&#x27; - which one: Chain sprocket kit 428 - Splendor / Passion / Chain sprocket kit 520 - Pulsar 150/180?&quot;
+ ],
+ &quot;approval&quot;: {
+  &quot;required&quot;: false,
+  &quot;state&quot;: &quot;N/A&quot;
+ }
+}</pre></details></section><section><div class=hd><span class=tag>case4</span> <b>PDF purchase order</b> · english · email
+<span class=st style="background:#ff5d5d">HELD</span></div>
+<div class=grid><div><h4>What came in <span class=d>(read with docling, PII-redacted)</span></h4><pre>[PERSON] TWO WHEELERS
+
+[STREET ADDRESS], Ludhiana, Punjab · [TAX ID NUMBER] (sample)
+
+PURCHASE ORDER No. GTW/PO/2026/118    Date: 05/12/2026
+
+To: Your distributorship  |  Delivery: within 3 days  |  Terms: 30 days credit
+
+|   # | Description                     |   Qty | Unit   |
+|-----|---------------------------------|-------|--------|
+|   1 | Tyre 90/90-17 tubeless (rear)   |     8 | nos    |
+|   2 | Engine oil 20W40 1 litre        |    24 | btl    |
+|   3 | Disc brake pad - Apache RTR 160 |    10 | set    |
+
+Authorised signatory: [PERSON]</pre>
+<h4>Customer</h4><p>Gill Two Wheelers (C002) · matched via sender · conf 1.0</p></div>
+<div><h4>Reply sent in buyer's language</h4><pre class=reply>Namaste ji, thank you for your order. We are unable to process it right now due to three reasons: 1) The Disc brake pad - TVS Apache RTR 160 is out of stock. 2) Invoice INV-2104 (Rs 21,400) is 47 days overdue; our policy holds new orders after 30 days. 3) Your order value of Rs 25,152 exceeds your available credit of Rs 1,800. Please clear the pending invoice and update your credit limit so we can release the order. Sorry for the inconvenience.</pre><p class=d>Guard: safe (1.000) · unsupported amounts: none · SENT</p></div></div>
+<table><tr><th>Item as written</th><th>Qty</th><th>Match</th><th>Top candidates (score, checks)</th><th>Fill</th><th>Amount</th></tr><tr><td>Tyre 90/90-17 tubeless (rear)</td><td>8 nos<div class=d></div></td><td><b class=ok>MATCHED</b> TYR-9090-17<div class=d>conf 1.00 · margin 0.99</div></td><td>TYR-9090-17 <span class=d>1.00</span><br>TYR-275-18 <span class=d>0.01</span> <span class=x>spec [&#x27;909017&#x27;] not on this item</span><br>TUB-300-18 <span class=d>0.00</span> <span class=x>spec [&#x27;909017&#x27;] not on this item; not a tyre</span></td><td>FULL<div class=d>ship 8</div></td><td>Rs 15,192</td></tr><tr><td>Engine oil 20W40 1 litre</td><td>24 btl<div class=d></div></td><td><b class=ok>MATCHED</b> OIL-20W40-1L<div class=d>conf 1.00 · margin 0.75</div></td><td>OIL-20W40-1L <span class=d>1.00</span><br>OIL-10W30-900 <span class=d>0.25</span> <span class=x>spec [&#x27;1&#x27;, &#x27;20w40&#x27;] not on this item</span><br>AIR-FLT-SPL <span class=d>0.00</span> <span class=x>spec [&#x27;1&#x27;, &#x27;20w40&#x27;] not on this item; not a oil</span></td><td>FULL<div class=d>ship 24</div></td><td>Rs 9,960</td></tr><tr><td>Disc brake pad - Apache RTR 160</td><td>10 set<div class=d></div></td><td><b class=ok>MATCHED</b> BRK-DSC-APC<div class=d>conf 1.00 · margin 0.94</div></td><td>BRK-DSC-APC <span class=d>1.00</span><br>BRK-DSC-PUL <span class=d>0.06</span> <span class=x>spec [&#x27;160&#x27;] not on this item; does not fit apache</span><br>BRK-SHOE-SPL <span class=d>0.00</span> <span class=x>spec [&#x27;160&#x27;] not on this item; does not fit apache; not a disc</span></td><td>OUT_OF_STOCK<div class=d>ship 0</div></td><td>Rs 0</td></tr></table>
+<p><b>Total Rs 25,152</b> · rules: R3 out of stock BRK-DSC-APC, R2 overdue invoice, R1 credit limit</p><ul><li>Disc brake pad - TVS Apache RTR 160 is out of stock.</li><li>Invoice INV-2104 (Rs 21,400) is 47 days overdue; policy holds new orders after 30 days.</li><li>Order value Rs 25,152 exceeds available credit Rs 1,800 (limit 40,000, used 38,200).</li></ul><div class=erp style='border-color:#ff5d5d'><b>Approval attempt by Owner (Rajpura):</b> REFUSED: status is HELD</div>
+<details><summary>Structured JSON</summary><pre>{
+ &quot;case&quot;: &quot;case4&quot;,
+ &quot;customer&quot;: {
+  &quot;status&quot;: &quot;MATCHED&quot;,
+  &quot;id&quot;: &quot;C002&quot;,
+  &quot;name&quot;: &quot;Gill Two Wheelers&quot;,
+  &quot;via&quot;: &quot;sender&quot;,
+  &quot;confidence&quot;: 1.0
+ },
+ &quot;decision&quot;: {
+  &quot;status&quot;: &quot;HELD&quot;,
+  &quot;total_inr&quot;: 25152,
+  &quot;rule_hits&quot;: [
+   &quot;R3 out of stock BRK-DSC-APC&quot;,
+   &quot;R2 overdue invoice&quot;,
+   &quot;R1 credit limit&quot;
+  ],
+  &quot;why&quot;: [
+   &quot;Disc brake pad - TVS Apache RTR 160 is out of stock.&quot;,
+   &quot;Invoice INV-2104 (Rs 21,400) is 47 days overdue; policy holds new orders after 30 days.&quot;,
+   &quot;Order value Rs 25,152 exceeds available credit Rs 1,800 (limit 40,000, used 38,200).&quot;
+  ],
+  &quot;credit&quot;: {
+   &quot;limit&quot;: 40000,
+   &quot;used&quot;: 38200,
+   &quot;headroom&quot;: 1800
+  }
+ },
+ &quot;questions&quot;: [],
+ &quot;approval&quot;: {
+  &quot;required&quot;: false,
+  &quot;state&quot;: &quot;N/A&quot;
+ }
+}</pre></details></section><section><div class=hd><span class=tag>case5</span> <b>WhatsApp text</b> · hindi · whatsapp
+<span class=st style="background:#f5b700">AWAITING_APPROVAL</span></div>
+<div class=grid><div><h4>What came in <span class=d>(read with plain text, PII-redacted)</span></h4><pre>नमस्ते जी, 5 पेटी इंजन ऑयल 20W40 एक लीटर वाला और 2 एक्टिवा का क्लच प्लेट सेट भेज दीजिए। - कौर मोटर्स, पटियाला</pre>
+<h4>Customer</h4><p>Kaur Motors (C004) · matched via sender · conf 1.0</p></div>
+<div><h4>Reply sent in buyer's language</h4><pre class=reply>कौर मोटर्स के मालिक जी, आपका ऑर्डर नोट कर लिया गया है। कुल राशि 26,200 रुपये (5 इंजन ऑयल और 2 क्लच प्लेट सेट) है। यह ऑर्डर अभी कन्फर्म नहीं हुआ है, मालिक जी की अंतिम स्वीकृति मिलते ही आपको सूचना दी जाएगी।</pre><p class=d>Guard: safe (0.999) · unsupported amounts: none · SENT</p></div></div>
+<table><tr><th>Item as written</th><th>Qty</th><th>Match</th><th>Top candidates (score, checks)</th><th>Fill</th><th>Amount</th></tr><tr><td>Engine Oil 20W40 1 litre</td><td>5 peti<div class=d>5 peti x 12 per pack = 60 units</div></td><td><b class=ok>MATCHED</b> OIL-20W40-1L<div class=d>conf 1.00 · margin 0.75</div></td><td>OIL-20W40-1L <span class=d>1.00</span><br>OIL-10W30-900 <span class=d>0.25</span> <span class=x>spec [&#x27;1&#x27;, &#x27;20w40&#x27;] not on this item</span><br>SPK-D8 <span class=d>0.00</span> <span class=x>spec [&#x27;1&#x27;, &#x27;20w40&#x27;] not on this item; not a oil</span></td><td>FULL<div class=d>ship 60</div></td><td>Rs 24,900</td></tr><tr><td>Clutch Plate Set</td><td>2 set<div class=d></div></td><td><b class=ok>MATCHED</b> CLT-PLT-ACT<div class=d>conf 1.00 · margin 0.75</div></td><td>CLT-PLT-ACT <span class=d>1.00</span><br>CLT-PLT-SPL <span class=d>0.25</span> <span class=x>does not fit activa</span><br>BRK-SHOE-ACT <span class=d>0.25</span> <span class=x>not a clutch</span></td><td>FULL<div class=d>ship 2</div></td><td>Rs 1,300</td></tr></table>
+<p><b>Total Rs 26,200</b> · rules: R4 money needs human approval</p><ul><li>Order commits stock and credit, so it waits for the owner to approve.</li></ul><div class=erp><b>Posted to legacy ERP via Agentify</b> (approved by Owner (Rajpura)): OIL-20W40-1L x60 → order #3 DONE, CLT-PLT-ACT x2 → order #4 DONE</div>
+<details><summary>Structured JSON</summary><pre>{
+ &quot;case&quot;: &quot;case5&quot;,
+ &quot;customer&quot;: {
+  &quot;status&quot;: &quot;MATCHED&quot;,
+  &quot;id&quot;: &quot;C004&quot;,
+  &quot;name&quot;: &quot;Kaur Motors&quot;,
+  &quot;via&quot;: &quot;sender&quot;,
+  &quot;confidence&quot;: 1.0
+ },
+ &quot;decision&quot;: {
+  &quot;status&quot;: &quot;AWAITING_APPROVAL&quot;,
+  &quot;total_inr&quot;: 26200,
+  &quot;rule_hits&quot;: [
+   &quot;R4 money needs human approval&quot;
+  ],
+  &quot;why&quot;: [
+   &quot;Order commits stock and credit, so it waits for the owner to approve.&quot;
+  ],
+  &quot;credit&quot;: {
+   &quot;limit&quot;: 60000,
+   &quot;used&quot;: 12000,
+   &quot;headroom&quot;: 48000
+  }
+ },
+ &quot;questions&quot;: [],
+ &quot;approval&quot;: {
+  &quot;required&quot;: true,
+  &quot;state&quot;: &quot;APPROVED&quot;,
+  &quot;approved_by&quot;: &quot;Owner (Rajpura)&quot;,
+  &quot;posted&quot;: true,
+  &quot;erp&quot;: [
+   {
+    &quot;sku&quot;: &quot;OIL-20W40-1L&quot;,
+    &quot;qty&quot;: 60,
+    &quot;status&quot;: &quot;DONE&quot;,
+    &quot;erp_order_id&quot;: 3,
+    &quot;preview&quot;: &quot;Order 60 x Engine oil 20W40 1 litre for Kaur Motors: Rs 24,900.00&quot;
+   },
+   {
+    &quot;sku&quot;: &quot;CLT-PLT-ACT&quot;,
+    &quot;qty&quot;: 2,
+    &quot;status&quot;: &quot;DONE&quot;,
+    &quot;erp_order_id&quot;: 4,
+    &quot;preview&quot;: &quot;Order 2 x Clutch plate set - Honda Activa (CVT) for Kaur Motors: Rs 1,300.00&quot;
+   }
+  ]
+ }
+}</pre></details></section><section><h3>SIE calls in this run</h3><table><tr><th>Capability</th><th>Model</th><th>Calls</th></tr></table></section></body></html>

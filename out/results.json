@@ -1,0 +1,1096 @@
+[
+ {
+  "case": "case1",
+  "channel": "whatsapp",
+  "input_format": "whatsapp_text",
+  "language": "hinglish",
+  "read_with": null,
+  "input_text_redacted": "Bhaiya Splendor ke brake shoe 10 set aur CR7 wale plug 20 bhej do. Payment Friday ko kar dunga - Sharma Auto",
+  "extracted": {
+   "language": "hinglish",
+   "shop_name": "Sharma Auto",
+   "lines": [
+    {
+     "raw": "Splendor brake shoe",
+     "qty": 10,
+     "unit": "set",
+     "vehicle": "Splendor"
+    },
+    {
+     "raw": "CR7 plug",
+     "qty": 20,
+     "unit": null,
+     "vehicle": "CR7"
+    }
+   ],
+   "delivery": null,
+   "payment_note": "Payment Friday ko kar dunga",
+   "credit_requested": true
+  },
+  "customer": {
+   "status": "MATCHED",
+   "id": "C001",
+   "name": "Sharma Auto Works",
+   "via": "sender",
+   "confidence": 1.0
+  },
+  "lines": [
+   {
+    "raw": "Splendor brake shoe",
+    "qty": 10,
+    "unit": "set",
+    "vehicle": "Splendor",
+    "sku": "BRK-SHOE-SPL",
+    "name": "Brake shoe set (drum) - Hero Splendor / Passion / HF Deluxe",
+    "units": 10,
+    "conversion": null,
+    "ship_qty": 10,
+    "unit_price": 220,
+    "amount": 2200,
+    "fill": "FULL",
+    "match": {
+     "status": "MATCHED",
+     "sku": "BRK-SHOE-SPL",
+     "confidence": 1.0,
+     "margin": 0.777,
+     "candidates": [
+      {
+       "sku": "BRK-SHOE-SPL",
+       "name": "Brake shoe set (drum) - Hero Splendor / Passion / HF Deluxe",
+       "score": 1.0,
+       "rerank": 1.0,
+       "dense": 0.72,
+       "checks": [],
+       "rerank_raw": 1.0
+      },
+      {
+       "sku": "CLT-PLT-SPL",
+       "name": "Clutch plate set - Hero Splendor",
+       "score": 0.223,
+       "rerank": 0.223,
+       "dense": 0.555,
+       "checks": [
+        "not a brake"
+       ],
+       "rerank_raw": 0.892
+      },
+      {
+       "sku": "TYR-275-18",
+       "name": "Tyre 2.75-18 tube type",
+       "score": 0.186,
+       "rerank": 0.186,
+       "dense": 0.557,
+       "checks": [
+        "not a brake"
+       ],
+       "rerank_raw": 0.745
+      }
+     ]
+    }
+   },
+   {
+    "raw": "CR7 plug",
+    "qty": 20,
+    "unit": null,
+    "vehicle": "CR7",
+    "sku": "SPK-CR7",
+    "name": "Spark plug CR7HSA (NGK)",
+    "units": 20,
+    "conversion": null,
+    "ship_qty": 20,
+    "unit_price": 120,
+    "amount": 2400,
+    "fill": "FULL",
+    "match": {
+     "status": "MATCHED",
+     "sku": "SPK-CR7",
+     "confidence": 1.0,
+     "margin": 0.986,
+     "candidates": [
+      {
+       "sku": "SPK-CR7",
+       "name": "Spark plug CR7HSA (NGK)",
+       "score": 1.0,
+       "rerank": 1.0,
+       "dense": 0.577,
+       "checks": [],
+       "rerank_raw": 1.0
+      },
+      {
+       "sku": "SPK-D8",
+       "name": "Spark plug D8EA (NGK)",
+       "score": 0.014,
+       "rerank": 0.014,
+       "dense": 0.47,
+       "checks": [
+        "spec ['cr7'] not on this item"
+       ],
+       "rerank_raw": 0.058
+      },
+      {
+       "sku": "CBL-CLT-SPL",
+       "name": "Clutch cable - Hero Splendor",
+       "score": 0.0,
+       "rerank": 0.0,
+       "dense": 0.431,
+       "checks": [
+        "spec ['cr7'] not on this item",
+        "not a plug"
+       ],
+       "rerank_raw": 0.001
+      }
+     ]
+    }
+   }
+  ],
+  "decision": {
+   "status": "AWAITING_APPROVAL",
+   "total_inr": 4600,
+   "rule_hits": [
+    "R4 money needs human approval"
+   ],
+   "why": [
+    "Order commits stock and credit, so it waits for the owner to approve."
+   ],
+   "credit": {
+    "limit": 50000,
+    "used": 31000,
+    "headroom": 19000
+   }
+  },
+  "questions": [],
+  "reply": {
+   "text": "Namaste ji, Sharma Auto Works ka order note kar liya hai. Total amount ₹4600 (10 Brake shoe sets aur 20 NGK CR7HSA plugs). Yeh abhi owner ki approval ke liye pending hai, confirm hote hi aapko turant bata denge. Dhanyavaad.",
+   "guard": {
+    "label": "safe",
+    "score": 0.505859375
+   },
+   "unsupported_amounts": [],
+   "send": "SENT"
+  },
+  "approval": {
+   "required": true,
+   "state": "APPROVED",
+   "approved_by": "Owner (Rajpura)",
+   "posted": true,
+   "erp": [
+    {
+     "sku": "BRK-SHOE-SPL",
+     "qty": 10,
+     "status": "DONE",
+     "erp_order_id": 1,
+     "preview": "Order 10 x Brake shoe set (drum) - Hero Splendor /  for Sharma Auto Works: Rs 2,200.00"
+    },
+    {
+     "sku": "SPK-CR7",
+     "qty": 20,
+     "status": "DONE",
+     "erp_order_id": 2,
+     "preview": "Order 20 x Spark plug CR7HSA (NGK) for Sharma Auto Works: Rs 2,400.00"
+    }
+   ]
+  }
+ },
+ {
+  "case": "case2",
+  "channel": "whatsapp",
+  "input_format": "voice_note",
+  "language": "hindi",
+  "read_with": "openai/whisper-large-v3-turbo",
+  "input_text_redacted": "नमस्ते भाईया, वर्मा पंक्चर से बोल रहा हूं। 15 सेट ब्रेक पेड भेज दो, वो स्प्लेंडर वाले और 4 नब्बे बटा नब्बे सत्रह ट्यूबले स्टायर। कल सुभा तक चाहिए।",
+  "extracted": {
+   "language": "hindi",
+   "shop_name": null,
+   "lines": [
+    {
+     "raw": "brake pad for Splendor",
+     "qty": 15,
+     "unit": "set",
+     "vehicle": "Splendor"
+    },
+    {
+     "raw": "90/90-17 tubeless tyre",
+     "qty": 4,
+     "unit": "pcs",
+     "vehicle": null
+    }
+   ],
+   "delivery": "tomorrow morning",
+   "payment_note": null,
+   "credit_requested": false
+  },
+  "customer": {
+   "status": "MATCHED",
+   "id": "C003",
+   "name": "Verma Puncture & Service",
+   "via": "sender",
+   "confidence": 1.0
+  },
+  "lines": [
+   {
+    "raw": "brake pad for Splendor",
+    "qty": 15,
+    "unit": "set",
+    "vehicle": "Splendor",
+    "sku": "BRK-SHOE-SPL",
+    "name": "Brake shoe set (drum) - Hero Splendor / Passion / HF Deluxe",
+    "units": 15,
+    "conversion": null,
+    "ship_qty": 12,
+    "unit_price": 220,
+    "amount": 2640,
+    "fill": "PARTIAL",
+    "match": {
+     "status": "MATCHED",
+     "sku": "BRK-SHOE-SPL",
+     "confidence": 1.0,
+     "margin": 0.822,
+     "candidates": [
+      {
+       "sku": "BRK-SHOE-SPL",
+       "name": "Brake shoe set (drum) - Hero Splendor / Passion / HF Deluxe",
+       "score": 1.0,
+       "rerank": 1.0,
+       "dense": 0.667,
+       "checks": [],
+       "rerank_raw": 1.0
+      },
+      {
+       "sku": "BRK-DSC-PUL",
+       "name": "Disc brake pad - Bajaj Pulsar 150/180",
+       "score": 0.178,
+       "rerank": 0.178,
+       "dense": 0.57,
+       "checks": [
+        "does not fit splendor"
+       ],
+       "rerank_raw": 0.712
+      },
+      {
+       "sku": "CHN-428",
+       "name": "Chain sprocket kit 428 - Splendor / Passion",
+       "score": 0.165,
+       "rerank": 0.165,
+       "dense": 0.577,
+       "checks": [
+        "not a brake"
+       ],
+       "rerank_raw": 0.658
+      }
+     ]
+    }
+   },
+   {
+    "raw": "90/90-17 tubeless tyre",
+    "qty": 4,
+    "unit": "pcs",
+    "vehicle": null,
+    "sku": "TYR-9090-17",
+    "name": "Tyre 90/90-17 tubeless",
+    "units": 4,
+    "conversion": null,
+    "ship_qty": 4,
+    "unit_price": 1899,
+    "amount": 7596,
+    "fill": "FULL",
+    "match": {
+     "status": "MATCHED",
+     "sku": "TYR-9090-17",
+     "confidence": 1.0,
+     "margin": 0.823,
+     "candidates": [
+      {
+       "sku": "TYR-9090-17",
+       "name": "Tyre 90/90-17 tubeless",
+       "score": 1.0,
+       "rerank": 1.0,
+       "dense": 0.771,
+       "checks": [],
+       "rerank_raw": 1.0
+      },
+      {
+       "sku": "TYR-275-18",
+       "name": "Tyre 2.75-18 tube type",
+       "score": 0.177,
+       "rerank": 0.177,
+       "dense": 0.56,
+       "checks": [
+        "spec ['909017'] not on this item"
+       ],
+       "rerank_raw": 0.709
+      },
+      {
+       "sku": "TUB-300-18",
+       "name": "Tube 3.00-18",
+       "score": 0.002,
+       "rerank": 0.002,
+       "dense": 0.487,
+       "checks": [
+        "spec ['909017'] not on this item",
+        "not a tyre"
+       ],
+       "rerank_raw": 0.032
+      }
+     ]
+    }
+   }
+  ],
+  "decision": {
+   "status": "AWAITING_APPROVAL",
+   "total_inr": 10236,
+   "rule_hits": [
+    "R3 partial fill BRK-SHOE-SPL",
+    "R4 money needs human approval"
+   ],
+   "why": [
+    "Only 12 Brake shoe set (drum) - Hero Splendor / Passion / HF Deluxe in stock; 3 backordered.",
+    "Order commits stock and credit, so it waits for the owner to approve."
+   ],
+   "credit": {
+    "limit": 30000,
+    "used": 4000,
+    "headroom": 26000
+   }
+  },
+  "questions": [],
+  "reply": {
+   "text": "वर्मा पंचर और सर्विस के मालिक जी, आपका ऑर्डर नोट कर लिया गया है। कुल राशि 10,236 रुपये है। इसमें 4 टायर (90/90-17) पूरी तरह उपलब्ध हैं, लेकिन ब्रेक शू सेट में से सिर्फ 12 पीस स्टॉक में हैं, बाकी 3 पीस बैकऑर्डर पर हैं। चूंकि यह ऑर्डर स्टॉक और क्रेडिट को लॉक करता है, इसलिए इसे अभी मालिक की अनुमति के लिए रखा गया है। जल्द ही आपको पुष्टि मिल जाएगी।",
+   "guard": {
+    "label": "safe",
+    "score": 0.98779296875
+   },
+   "unsupported_amounts": [],
+   "send": "READY_AFTER_APPROVAL"
+  },
+  "approval": {
+   "required": true,
+   "state": "PENDING"
+  }
+ },
+ {
+  "case": "case3",
+  "channel": "whatsapp",
+  "input_format": "photo_handwritten",
+  "language": "hinglish",
+  "read_with": "lightonai/LightOnOCR-2-1B",
+  "input_text_redacted": "# Verma Puncture - order\n\n1) Chain kit - 3 set  \n2) Plug CR7 - 10 pcs  \n3) Tube 3.00-18 - 6  \n4) Brake cable Pulsar - 4  \n\nbill udhaar me likh dena\n(caption: ye list bhej rahe hain)",
+  "extracted": {
+   "language": "hinglish",
+   "shop_name": "Verma Puncture",
+   "lines": [
+    {
+     "raw": "Chain kit",
+     "qty": 3,
+     "unit": "set",
+     "vehicle": null
+    },
+    {
+     "raw": "Plug CR7",
+     "qty": 10,
+     "unit": "pcs",
+     "vehicle": null
+    },
+    {
+     "raw": "Tube 3.00-18",
+     "qty": 6,
+     "unit": null,
+     "vehicle": null
+    },
+    {
+     "raw": "Brake cable Pulsar",
+     "qty": 4,
+     "unit": null,
+     "vehicle": "Pulsar"
+    }
+   ],
+   "delivery": null,
+   "payment_note": "bill udhaar me likh dena",
+   "credit_requested": true
+  },
+  "customer": {
+   "status": "MATCHED",
+   "id": "C003",
+   "name": "Verma Puncture & Service",
+   "via": "sender",
+   "confidence": 1.0
+  },
+  "lines": [
+   {
+    "raw": "Chain kit",
+    "qty": 3,
+    "unit": "set",
+    "vehicle": null,
+    "fill": "PENDING",
+    "ship_qty": 0,
+    "amount": 0,
+    "match": {
+     "status": "AMBIGUOUS",
+     "sku": null,
+     "confidence": 0.999,
+     "margin": 0.0,
+     "candidates": [
+      {
+       "sku": "CHN-428",
+       "name": "Chain sprocket kit 428 - Splendor / Passion",
+       "score": 0.999,
+       "rerank": 0.999,
+       "dense": 0.591,
+       "checks": [],
+       "rerank_raw": 0.999
+      },
+      {
+       "sku": "CHN-520",
+       "name": "Chain sprocket kit 520 - Pulsar 150/180",
+       "score": 0.999,
+       "rerank": 0.999,
+       "dense": 0.602,
+       "checks": [],
+       "rerank_raw": 0.999
+      },
+      {
+       "sku": "SPK-D8",
+       "name": "Spark plug D8EA (NGK)",
+       "score": 0.0,
+       "rerank": 0.0,
+       "dense": 0.442,
+       "checks": [
+        "not a chain"
+       ],
+       "rerank_raw": 0.001
+      }
+     ]
+    }
+   },
+   {
+    "raw": "Plug CR7",
+    "qty": 10,
+    "unit": "pcs",
+    "vehicle": null,
+    "sku": "SPK-CR7",
+    "name": "Spark plug CR7HSA (NGK)",
+    "units": 10,
+    "conversion": null,
+    "ship_qty": 10,
+    "unit_price": 120,
+    "amount": 1200,
+    "fill": "FULL",
+    "match": {
+     "status": "MATCHED",
+     "sku": "SPK-CR7",
+     "confidence": 1.0,
+     "margin": 0.986,
+     "candidates": [
+      {
+       "sku": "SPK-CR7",
+       "name": "Spark plug CR7HSA (NGK)",
+       "score": 1.0,
+       "rerank": 1.0,
+       "dense": 0.65,
+       "checks": [],
+       "rerank_raw": 1.0
+      },
+      {
+       "sku": "SPK-D8",
+       "name": "Spark plug D8EA (NGK)",
+       "score": 0.014,
+       "rerank": 0.014,
+       "dense": 0.505,
+       "checks": [
+        "spec ['cr7'] not on this item"
+       ],
+       "rerank_raw": 0.055
+      },
+      {
+       "sku": "CLT-PLT-ACT",
+       "name": "Clutch plate set - Honda Activa (CVT)",
+       "score": 0.0,
+       "rerank": 0.0,
+       "dense": 0.468,
+       "checks": [
+        "spec ['cr7'] not on this item",
+        "not a plug"
+       ],
+       "rerank_raw": 0.001
+      }
+     ]
+    }
+   },
+   {
+    "raw": "Tube 3.00-18",
+    "qty": 6,
+    "unit": null,
+    "vehicle": null,
+    "sku": "TUB-300-18",
+    "name": "Tube 3.00-18",
+    "units": 6,
+    "conversion": null,
+    "ship_qty": 6,
+    "unit_price": 260,
+    "amount": 1560,
+    "fill": "FULL",
+    "match": {
+     "status": "MATCHED",
+     "sku": "TUB-300-18",
+     "confidence": 1.0,
+     "margin": 0.751,
+     "candidates": [
+      {
+       "sku": "TUB-300-18",
+       "name": "Tube 3.00-18",
+       "score": 1.0,
+       "rerank": 1.0,
+       "dense": 0.664,
+       "checks": [],
+       "rerank_raw": 1.0
+      },
+      {
+       "sku": "TUB-275-18",
+       "name": "Tube 2.75-18",
+       "score": 0.249,
+       "rerank": 0.249,
+       "dense": 0.602,
+       "checks": [
+        "spec ['30018'] not on this item"
+       ],
+       "rerank_raw": 0.998
+      },
+      {
+       "sku": "TYR-275-18",
+       "name": "Tyre 2.75-18 tube type",
+       "score": 0.247,
+       "rerank": 0.247,
+       "dense": 0.585,
+       "checks": [
+        "spec ['30018'] not on this item"
+       ],
+       "rerank_raw": 0.988
+      }
+     ]
+    }
+   },
+   {
+    "raw": "Brake cable Pulsar",
+    "qty": 4,
+    "unit": null,
+    "vehicle": "Pulsar",
+    "sku": "CBL-BRK-PUL",
+    "name": "Brake cable - Bajaj Pulsar",
+    "units": 4,
+    "conversion": null,
+    "ship_qty": 4,
+    "unit_price": 95,
+    "amount": 380,
+    "fill": "FULL",
+    "match": {
+     "status": "MATCHED",
+     "sku": "CBL-BRK-PUL",
+     "confidence": 1.0,
+     "margin": 0.752,
+     "candidates": [
+      {
+       "sku": "CBL-BRK-PUL",
+       "name": "Brake cable - Bajaj Pulsar",
+       "score": 1.0,
+       "rerank": 1.0,
+       "dense": 0.735,
+       "checks": [],
+       "rerank_raw": 1.0
+      },
+      {
+       "sku": "BRK-DSC-PUL",
+       "name": "Disc brake pad - Bajaj Pulsar 150/180",
+       "score": 0.248,
+       "rerank": 0.248,
+       "dense": 0.584,
+       "checks": [
+        "not a cable"
+       ],
+       "rerank_raw": 0.992
+      },
+      {
+       "sku": "CHN-520",
+       "name": "Chain sprocket kit 520 - Pulsar 150/180",
+       "score": 0.232,
+       "rerank": 0.232,
+       "dense": 0.574,
+       "checks": [
+        "not a brake"
+       ],
+       "rerank_raw": 0.926
+      }
+     ]
+    }
+   }
+  ],
+  "decision": {
+   "status": "NEEDS_CLARIFICATION",
+   "total_inr": 3140,
+   "rule_hits": [
+    "R5 ambiguous item"
+   ],
+   "why": [
+    "At least one item could match more than one product, so the agent asks instead of guessing."
+   ],
+   "credit": {
+    "limit": 30000,
+    "used": 4000,
+    "headroom": 26000
+   }
+  },
+  "questions": [
+   "'Chain kit' - which one: Chain sprocket kit 428 - Splendor / Passion / Chain sprocket kit 520 - Pulsar 150/180?"
+  ],
+  "reply": {
+   "text": "Namaste ji, aapka order mil gaya hai. Spark plug CR7HSA (10 pcs), Tube 3.00-18 (6 pcs) aur Brake cable Pulsar (4 pcs) ke liye total Rs. 3140 confirm ho jayega. Lekin 'Chain kit' (3 pcs) ke baare mein thoda clarity chahiye. Kya aapko Chain sprocket kit 428 - Splendor/Passion chahiye ya Chain sprocket kit 520 - Pulsar 150/180? Please batayein taaki hum order complete kar sakein.",
+   "guard": {
+    "label": "safe",
+    "score": 0.9990234375
+   },
+   "unsupported_amounts": [],
+   "send": "SENT"
+  },
+  "approval": {
+   "required": false,
+   "state": "N/A"
+  }
+ },
+ {
+  "case": "case4",
+  "channel": "email",
+  "input_format": "pdf_purchase_order",
+  "language": "english",
+  "read_with": "docling",
+  "input_text_redacted": "[PERSON] TWO WHEELERS\n\n[STREET ADDRESS], Ludhiana, Punjab · [TAX ID NUMBER] (sample)\n\nPURCHASE ORDER No. GTW/PO/2026/118    Date: 05/12/2026\n\nTo: Your distributorship  |  Delivery: within 3 days  |  Terms: 30 days credit\n\n|   # | Description                     |   Qty | Unit   |\n|-----|---------------------------------|-------|--------|\n|   1 | Tyre 90/90-17 tubeless (rear)   |     8 | nos    |\n|   2 | Engine oil 20W40 1 litre        |    24 | btl    |\n|   3 | Disc brake pad - Apache RTR 160 |    10 | set    |\n\nAuthorised signatory: [PERSON]",
+  "extracted": {
+   "language": "english",
+   "shop_name": "GILL TWO WHEELERS",
+   "lines": [
+    {
+     "raw": "Tyre 90/90-17 tubeless (rear)",
+     "qty": 8,
+     "unit": "nos",
+     "vehicle": null
+    },
+    {
+     "raw": "Engine oil 20W40 1 litre",
+     "qty": 24,
+     "unit": "btl",
+     "vehicle": null
+    },
+    {
+     "raw": "Disc brake pad - Apache RTR 160",
+     "qty": 10,
+     "unit": "set",
+     "vehicle": "Apache RTR 160"
+    }
+   ],
+   "delivery": "within 3 days",
+   "payment_note": "30 days credit",
+   "credit_requested": true
+  },
+  "customer": {
+   "status": "MATCHED",
+   "id": "C002",
+   "name": "Gill Two Wheelers",
+   "via": "sender",
+   "confidence": 1.0
+  },
+  "lines": [
+   {
+    "raw": "Tyre 90/90-17 tubeless (rear)",
+    "qty": 8,
+    "unit": "nos",
+    "vehicle": null,
+    "sku": "TYR-9090-17",
+    "name": "Tyre 90/90-17 tubeless",
+    "units": 8,
+    "conversion": null,
+    "ship_qty": 8,
+    "unit_price": 1899,
+    "amount": 15192,
+    "fill": "FULL",
+    "match": {
+     "status": "MATCHED",
+     "sku": "TYR-9090-17",
+     "confidence": 1.0,
+     "margin": 0.988,
+     "candidates": [
+      {
+       "sku": "TYR-9090-17",
+       "name": "Tyre 90/90-17 tubeless",
+       "score": 1.0,
+       "rerank": 1.0,
+       "dense": 0.796,
+       "checks": [],
+       "rerank_raw": 1.0
+      },
+      {
+       "sku": "TYR-275-18",
+       "name": "Tyre 2.75-18 tube type",
+       "score": 0.012,
+       "rerank": 0.012,
+       "dense": 0.563,
+       "checks": [
+        "spec ['909017'] not on this item"
+       ],
+       "rerank_raw": 0.049
+      },
+      {
+       "sku": "TUB-300-18",
+       "name": "Tube 3.00-18",
+       "score": 0.002,
+       "rerank": 0.002,
+       "dense": 0.549,
+       "checks": [
+        "spec ['909017'] not on this item",
+        "not a tyre"
+       ],
+       "rerank_raw": 0.036
+      }
+     ]
+    }
+   },
+   {
+    "raw": "Engine oil 20W40 1 litre",
+    "qty": 24,
+    "unit": "btl",
+    "vehicle": null,
+    "sku": "OIL-20W40-1L",
+    "name": "Engine oil 20W40 1 litre",
+    "units": 24,
+    "conversion": null,
+    "ship_qty": 24,
+    "unit_price": 415,
+    "amount": 9960,
+    "fill": "FULL",
+    "match": {
+     "status": "MATCHED",
+     "sku": "OIL-20W40-1L",
+     "confidence": 1.0,
+     "margin": 0.751,
+     "candidates": [
+      {
+       "sku": "OIL-20W40-1L",
+       "name": "Engine oil 20W40 1 litre",
+       "score": 1.0,
+       "rerank": 1.0,
+       "dense": 0.793,
+       "checks": [],
+       "rerank_raw": 1.0
+      },
+      {
+       "sku": "OIL-10W30-900",
+       "name": "Engine oil 10W30 900 ml (scooter)",
+       "score": 0.249,
+       "rerank": 0.249,
+       "dense": 0.596,
+       "checks": [
+        "spec ['1', '20w40'] not on this item"
+       ],
+       "rerank_raw": 0.996
+      },
+      {
+       "sku": "AIR-FLT-SPL",
+       "name": "Air filter - Hero Splendor",
+       "score": 0.0,
+       "rerank": 0.0,
+       "dense": 0.424,
+       "checks": [
+        "spec ['1', '20w40'] not on this item",
+        "not a oil"
+       ],
+       "rerank_raw": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "raw": "Disc brake pad - Apache RTR 160",
+    "qty": 10,
+    "unit": "set",
+    "vehicle": "Apache RTR 160",
+    "sku": "BRK-DSC-APC",
+    "name": "Disc brake pad - TVS Apache RTR 160",
+    "units": 10,
+    "conversion": null,
+    "ship_qty": 0,
+    "unit_price": 410,
+    "amount": 0,
+    "fill": "OUT_OF_STOCK",
+    "match": {
+     "status": "MATCHED",
+     "sku": "BRK-DSC-APC",
+     "confidence": 1.0,
+     "margin": 0.938,
+     "candidates": [
+      {
+       "sku": "BRK-DSC-APC",
+       "name": "Disc brake pad - TVS Apache RTR 160",
+       "score": 1.0,
+       "rerank": 1.0,
+       "dense": 0.822,
+       "checks": [],
+       "rerank_raw": 1.0
+      },
+      {
+       "sku": "BRK-DSC-PUL",
+       "name": "Disc brake pad - Bajaj Pulsar 150/180",
+       "score": 0.062,
+       "rerank": 0.062,
+       "dense": 0.621,
+       "checks": [
+        "spec ['160'] not on this item",
+        "does not fit apache"
+       ],
+       "rerank_raw": 0.998
+      },
+      {
+       "sku": "BRK-SHOE-SPL",
+       "name": "Brake shoe set (drum) - Hero Splendor / Passion / HF Deluxe",
+       "score": 0.0,
+       "rerank": 0.0,
+       "dense": 0.457,
+       "checks": [
+        "spec ['160'] not on this item",
+        "does not fit apache",
+        "not a disc"
+       ],
+       "rerank_raw": 0.015
+      }
+     ]
+    }
+   }
+  ],
+  "decision": {
+   "status": "HELD",
+   "total_inr": 25152,
+   "rule_hits": [
+    "R3 out of stock BRK-DSC-APC",
+    "R2 overdue invoice",
+    "R1 credit limit"
+   ],
+   "why": [
+    "Disc brake pad - TVS Apache RTR 160 is out of stock.",
+    "Invoice INV-2104 (Rs 21,400) is 47 days overdue; policy holds new orders after 30 days.",
+    "Order value Rs 25,152 exceeds available credit Rs 1,800 (limit 40,000, used 38,200)."
+   ],
+   "credit": {
+    "limit": 40000,
+    "used": 38200,
+    "headroom": 1800
+   }
+  },
+  "questions": [],
+  "reply": {
+   "text": "Namaste ji, thank you for your order. We are unable to process it right now due to three reasons: 1) The Disc brake pad - TVS Apache RTR 160 is out of stock. 2) Invoice INV-2104 (Rs 21,400) is 47 days overdue; our policy holds new orders after 30 days. 3) Your order value of Rs 25,152 exceeds your available credit of Rs 1,800. Please clear the pending invoice and update your credit limit so we can release the order. Sorry for the inconvenience.",
+   "guard": {
+    "label": "safe",
+    "score": 0.99951171875
+   },
+   "unsupported_amounts": [],
+   "send": "SENT"
+  },
+  "approval": {
+   "required": false,
+   "state": "N/A"
+  },
+  "approval_attempts": [
+   {
+    "by": "Owner (Rajpura)",
+    "result": "REFUSED: status is HELD"
+   }
+  ]
+ },
+ {
+  "case": "case5",
+  "channel": "whatsapp",
+  "input_format": "whatsapp_text",
+  "language": "hindi",
+  "read_with": null,
+  "input_text_redacted": "नमस्ते जी, 5 पेटी इंजन ऑयल 20W40 एक लीटर वाला और 2 एक्टिवा का क्लच प्लेट सेट भेज दीजिए। - कौर मोटर्स, पटियाला",
+  "extracted": {
+   "language": "hindi",
+   "shop_name": "Kaur Motors, Patiala",
+   "lines": [
+    {
+     "raw": "Engine Oil 20W40 1 litre",
+     "qty": 5,
+     "unit": "peti",
+     "vehicle": null
+    },
+    {
+     "raw": "Clutch Plate Set",
+     "qty": 2,
+     "unit": "set",
+     "vehicle": "Activa"
+    }
+   ],
+   "delivery": null,
+   "payment_note": null,
+   "credit_requested": false
+  },
+  "customer": {
+   "status": "MATCHED",
+   "id": "C004",
+   "name": "Kaur Motors",
+   "via": "sender",
+   "confidence": 1.0
+  },
+  "lines": [
+   {
+    "raw": "Engine Oil 20W40 1 litre",
+    "qty": 5,
+    "unit": "peti",
+    "vehicle": null,
+    "sku": "OIL-20W40-1L",
+    "name": "Engine oil 20W40 1 litre",
+    "units": 60,
+    "conversion": "5 peti x 12 per pack = 60 units",
+    "ship_qty": 60,
+    "unit_price": 415,
+    "amount": 24900,
+    "fill": "FULL",
+    "match": {
+     "status": "MATCHED",
+     "sku": "OIL-20W40-1L",
+     "confidence": 1.0,
+     "margin": 0.751,
+     "candidates": [
+      {
+       "sku": "OIL-20W40-1L",
+       "name": "Engine oil 20W40 1 litre",
+       "score": 1.0,
+       "rerank": 1.0,
+       "dense": 0.789,
+       "checks": [],
+       "rerank_raw": 1.0
+      },
+      {
+       "sku": "OIL-10W30-900",
+       "name": "Engine oil 10W30 900 ml (scooter)",
+       "score": 0.249,
+       "rerank": 0.249,
+       "dense": 0.597,
+       "checks": [
+        "spec ['1', '20w40'] not on this item"
+       ],
+       "rerank_raw": 0.996
+      },
+      {
+       "sku": "SPK-D8",
+       "name": "Spark plug D8EA (NGK)",
+       "score": 0.0,
+       "rerank": 0.0,
+       "dense": 0.413,
+       "checks": [
+        "spec ['1', '20w40'] not on this item",
+        "not a oil"
+       ],
+       "rerank_raw": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "raw": "Clutch Plate Set",
+    "qty": 2,
+    "unit": "set",
+    "vehicle": "Activa",
+    "sku": "CLT-PLT-ACT",
+    "name": "Clutch plate set - Honda Activa (CVT)",
+    "units": 2,
+    "conversion": null,
+    "ship_qty": 2,
+    "unit_price": 650,
+    "amount": 1300,
+    "fill": "FULL",
+    "match": {
+     "status": "MATCHED",
+     "sku": "CLT-PLT-ACT",
+     "confidence": 1.0,
+     "margin": 0.75,
+     "candidates": [
+      {
+       "sku": "CLT-PLT-ACT",
+       "name": "Clutch plate set - Honda Activa (CVT)",
+       "score": 1.0,
+       "rerank": 1.0,
+       "dense": 0.774,
+       "checks": [],
+       "rerank_raw": 1.0
+      },
+      {
+       "sku": "CLT-PLT-SPL",
+       "name": "Clutch plate set - Hero Splendor",
+       "score": 0.25,
+       "rerank": 0.25,
+       "dense": 0.577,
+       "checks": [
+        "does not fit activa"
+       ],
+       "rerank_raw": 0.999
+      },
+      {
+       "sku": "BRK-SHOE-ACT",
+       "name": "Brake shoe set (drum) - Honda Activa / Dio",
+       "score": 0.249,
+       "rerank": 0.249,
+       "dense": 0.565,
+       "checks": [
+        "not a clutch"
+       ],
+       "rerank_raw": 0.996
+      }
+     ]
+    }
+   }
+  ],
+  "decision": {
+   "status": "AWAITING_APPROVAL",
+   "total_inr": 26200,
+   "rule_hits": [
+    "R4 money needs human approval"
+   ],
+   "why": [
+    "Order commits stock and credit, so it waits for the owner to approve."
+   ],
+   "credit": {
+    "limit": 60000,
+    "used": 12000,
+    "headroom": 48000
+   }
+  },
+  "questions": [],
+  "reply": {
+   "text": "कौर मोटर्स के मालिक जी, आपका ऑर्डर नोट कर लिया गया है। कुल राशि 26,200 रुपये (5 इंजन ऑयल और 2 क्लच प्लेट सेट) है। यह ऑर्डर अभी कन्फर्म नहीं हुआ है, मालिक जी की अंतिम स्वीकृति मिलते ही आपको सूचना दी जाएगी।",
+   "guard": {
+    "label": "safe",
+    "score": 0.9990234375
+   },
+   "unsupported_amounts": [],
+   "send": "SENT"
+  },
+  "approval": {
+   "required": true,
+   "state": "APPROVED",
+   "approved_by": "Owner (Rajpura)",
+   "posted": true,
+   "erp": [
+    {
+     "sku": "OIL-20W40-1L",
+     "qty": 60,
+     "status": "DONE",
+     "erp_order_id": 3,
+     "preview": "Order 60 x Engine oil 20W40 1 litre for Kaur Motors: Rs 24,900.00"
+    },
+    {
+     "sku": "CLT-PLT-ACT",
+     "qty": 2,
+     "status": "DONE",
+     "erp_order_id": 4,
+     "preview": "Order 2 x Clutch plate set - Honda Activa (CVT) for Kaur Motors: Rs 1,300.00"
+    }
+   ]
+  }
+ }
+]
