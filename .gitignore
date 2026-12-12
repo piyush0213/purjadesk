@@ -3,3 +3,4 @@ __pycache__/
 out/.agentify/
 .pytest_cache/
 out/*.png
+site/
